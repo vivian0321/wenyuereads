@@ -1,0 +1,51 @@
+import fs from "fs";
+import path from "path";
+
+export interface ArticleMetrics {
+  views: number | null;
+  likes: number | null;
+  favorites: number | null;
+  comments: number | null;
+}
+
+export interface Slide {
+  page: number;
+  label: string;
+  content: string;
+}
+
+export interface Quote {
+  author: string;
+  title: string;
+  text: string;
+}
+
+export interface Article {
+  slug: string;
+  date: string;
+  title: string;
+  coverQuote: string;
+  coverVisual: string;
+  tags: string[];
+  metrics: ArticleMetrics;
+  slides: Slide[];
+  quotes: Quote[];
+  closing: string;
+  sources: string[];
+}
+
+const contentDir = path.join(process.cwd(), "content");
+
+export function getAllArticles(): Article[] {
+  const files = fs.readdirSync(contentDir).filter((f) => f.endsWith(".json"));
+  const articles: Article[] = files.map((file) => {
+    const raw = fs.readFileSync(path.join(contentDir, file), "utf-8");
+    return JSON.parse(raw) as Article;
+  });
+  return articles.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getArticle(slug: string): Article | undefined {
+  const articles = getAllArticles();
+  return articles.find((a) => a.slug === slug);
+}
