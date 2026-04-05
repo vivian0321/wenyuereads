@@ -10,7 +10,7 @@ export interface ArticleMetrics {
 
 export interface Slide {
   page: number;
-  label: string;
+  label?: string;
   content: string;
 }
 
@@ -26,11 +26,14 @@ export interface Article {
   title: string;
   coverQuote: string;
   coverVisual: string;
+  xhsTitle: string;
+  xhsCaption: string;
   tags: string[];
   metrics: ArticleMetrics;
   slides: Slide[];
   quotes: Quote[];
-  closing: string;
+  summary: string;
+  actionables: string[];
   sources: string[];
 }
 
@@ -40,7 +43,14 @@ export function getAllArticles(): Article[] {
   const files = fs.readdirSync(contentDir).filter((f) => f.endsWith(".json"));
   const articles: Article[] = files.map((file) => {
     const raw = fs.readFileSync(path.join(contentDir, file), "utf-8");
-    return JSON.parse(raw) as Article;
+    const data = JSON.parse(raw);
+    if (data.closing && !data.summary) {
+      data.summary = data.closing;
+    }
+    if (!data.actionables) {
+      data.actionables = [];
+    }
+    return data as Article;
   });
   return articles.sort((a, b) => b.date.localeCompare(a.date));
 }
