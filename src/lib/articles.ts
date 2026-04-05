@@ -33,7 +33,6 @@ export interface Article {
   slides: Slide[];
   quotes: Quote[];
   summary: string;
-  actionables: string[];
   sources: string[];
 }
 
@@ -46,9 +45,6 @@ export function getAllArticles(): Article[] {
     const data = JSON.parse(raw);
     if (data.closing && !data.summary) {
       data.summary = data.closing;
-    }
-    if (!data.actionables) {
-      data.actionables = [];
     }
     return data as Article;
   });

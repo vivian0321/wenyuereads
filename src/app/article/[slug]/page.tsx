@@ -101,11 +101,21 @@ export default async function ArticlePage({
         {/* Divider */}
         <div className="border-t border-[var(--color-border)] my-12" />
 
+        {/* Summary (结语) */}
+        <section className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg p-6 md:p-8 mb-12">
+          <h2 className="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-4">
+            结语
+          </h2>
+          <div className="text-sm leading-[1.9] whitespace-pre-line">
+            {article.summary}
+          </div>
+        </section>
+
         {/* Quotes */}
         {article.quotes.length > 0 && (
           <section className="mb-12">
             <h2 className="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-6">
-              引用
+              封面引用出处
             </h2>
             <div className="space-y-6">
               {article.quotes.map((q, i) => (
@@ -119,33 +129,6 @@ export default async function ArticlePage({
                 </blockquote>
               ))}
             </div>
-          </section>
-        )}
-
-        {/* Summary (结语) */}
-        <section className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-lg p-6 md:p-8 mb-12">
-          <h2 className="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-4">
-            结语
-          </h2>
-          <div className="text-sm leading-[1.9] whitespace-pre-line">
-            {article.summary}
-          </div>
-        </section>
-
-        {/* Actionables (实用建议) */}
-        {article.actionables.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-4">
-              可以做的事
-            </h2>
-            <ul className="space-y-2">
-              {article.actionables.map((item, i) => (
-                <li key={i} className="text-sm leading-relaxed text-[var(--color-text)] flex gap-2">
-                  <span className="text-[var(--color-accent)] flex-shrink-0">·</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </section>
         )}
 
