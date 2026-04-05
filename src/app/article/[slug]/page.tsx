@@ -77,6 +77,12 @@ export default async function ArticlePage({
           <p className="text-lg text-[var(--color-accent)] font-medium leading-relaxed">
             {article.coverQuote}
           </p>
+          {/* Quote attribution — inline under cover quote */}
+          {article.quotes.length > 0 && (
+            <p className="text-xs text-[var(--color-text-secondary)] mt-2">
+              —— {article.quotes[0].author}，{article.quotes[0].title}
+            </p>
+          )}
         </header>
 
         {/* Xiaohongshu panel — moved to top */}
@@ -110,27 +116,6 @@ export default async function ArticlePage({
             {article.summary}
           </div>
         </section>
-
-        {/* Quotes */}
-        {article.quotes.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-widest mb-6">
-              封面引用出处
-            </h2>
-            <div className="space-y-6">
-              {article.quotes.map((q, i) => (
-                <blockquote key={i} className="border-l-2 border-[var(--color-accent-dim)] pl-5">
-                  <p className="text-sm leading-relaxed text-[var(--color-text)] mb-2">
-                    {q.text}
-                  </p>
-                  <footer className="text-xs text-[var(--color-text-secondary)]">
-                    —— {q.author}，{q.title}
-                  </footer>
-                </blockquote>
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Sources */}
         {article.sources.length > 0 && (
